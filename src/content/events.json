@@ -1,0 +1,23 @@
+[
+  {
+    "id": "breakdown",
+    "choices": [
+      {"id": "repair", "cost": {"water": 10, "energy": 10}, "repairs": "lifeSupport", "result": "log.repaired"},
+      {"id": "ignore", "cost": {}, "result": "log.repairIgnored"}
+    ]
+  },
+  {
+    "id": "flare",
+    "choices": [
+      {"id": "hide", "cost": {}, "costWithout": {"module": "shelter", "cost": {"health": 10}}, "result": "log.flareShelter", "resultWithout": "log.flareNoShelter"},
+      {"id": "work", "cost": {"health": 30}, "result": "log.flareWork"}
+    ]
+  },
+  {
+    "id": "illness",
+    "choices": [
+      {"id": "treat", "cost": {"water": 10, "food": 8}, "costWith": {"module": "medbay", "cost": {"water": 5, "food": 4}}, "result": "log.treated"},
+      {"id": "ignore", "cost": {"health": 5}, "rest": {"days": 2, "daysWith": 1, "module": "medbay"}, "result": "log.ignored"}
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+.resources {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+}
+
+.resource { position: relative; }
+.resource__tip {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  width: 270px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.resource__tip strong { display: block; font-size: 17px; margin-bottom: 2px; }
+.resource__tip p { margin: 0; }
+.resource__tipnote { color: #c9d3f2; font-size: 13.5px; margin-top: 4px; }
+.resource:hover .resource__tip,
+.resource:focus-visible .resource__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+/* Крайние карточки: окно не должно уезжать за экран */
+.resource:first-child .resource__tip { left: 0; transform: translate(0, -4px); }
+.resource:first-child:hover .resource__tip,
+.resource:first-child:focus-visible .resource__tip { transform: translate(0, 0); }
+.resource:last-child .resource__tip { left: auto; right: 0; transform: translate(0, -4px); }
+.resource:last-child:hover .resource__tip,
+.resource:last-child:focus-visible .resource__tip { transform: translate(0, 0); }
+
+.resource__body { white-space: nowrap; display: flex; flex-direction: column; line-height: 1.15; }
+.resource__value { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.resource__delta { font-size: 15px; color: #dfe6fb; }
+/* «/100 л» мельче, чтобы главное число читалось сразу */
+.resource__cap { font-size: 0.55em; font-weight: 700; color: #c9d3f2; margin-left: 2px; white-space: nowrap; }
+/* Склад полон: лишнее пропадает, значит пора строить склад */
+.resource[data-full] .resource__cap { color: var(--accent); opacity: 1; }
+
+/* Шесть ресурсов должны влезать в одну строку рядом с плашкой базы */
+@media (max-width: 1700px) {
+  .resources { gap: 8px; }
+  .resource { gap: 8px; padding: 8px 12px; }
+  .resource__value { font-size: 22px; }
+  .resource__delta { font-size: 13px; }
+}
+
+@media (max-width: 1500px) {
+  .resources { gap: 5px; }
+  .resource { gap: 6px; padding: 6px 8px; }
+  .resource__value { font-size: 19px; }
+  .resource__delta { font-size: 12px; }
+}
+
+@media (max-height: 620px), (max-width: 900px) {
+  .resources { gap: 6px; }
+  .resource { min-width: 0; padding: 5px 8px; gap: 6px; border-radius: 12px; }
+  .resource__value { font-size: 17px; }
+  .resource__delta { font-size: 11px; }
+}
+
+.plus { color: #7EE0AE; }
+.minus { color: #FFB3B3; }
+
+.resource--warn { border-color: var(--accent); }
+.resource--warn .resource__delta { color: var(--accent); }
+
+.resource--danger { border-color: #FF7A7A; animation: pulse 1.2s ease-in-out infinite; }
+.resource--danger .resource__delta { color: #FF9B9B; font-weight: 700; }
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 4px rgba(255, 122, 122, 0.3); }
+}
+
+/* Предупреждения: цвет + значок ⚠ + пульсация (цвет не единственный сигнал) */
+.resource__warn { margin-left: 6px; font-size: 0.6em; vertical-align: middle; }
+.resource--warn .resource__warn { color: var(--accent); }
+.resource--danger .resource__warn { color: #FF9B9B; }
+.resource--danger { background: rgba(255, 122, 122, 0.12); }
+.resource__arrow { font-size: 0.8em; }
+@media (prefers-reduced-motion: reduce) { .resource--danger { animation: none; } }

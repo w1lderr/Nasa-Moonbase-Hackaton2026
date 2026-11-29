@@ -1,0 +1,658 @@
+/* ---------- Мобильный слой ----------
+   Подключается последним в index.css. Слои (z-index) берём из шкалы в tokens.css.
+   Две части: 1) окна и экраны на любых размерах (dvh, safe-area, внутренний скролл);
+   2) портретный телефон (≤600px): шапка, ресурсы, «Экипаж»/«Цель», зум и нижняя шторка строительства
+   лежат в предсказуемых зонах. Горизонтальный телефон и планшет остаются на правилах responsive.css. */
+
+/* На ПК, планшете и в горизонтальном телефоне обёртки HUD невидимы, панели стоят по углам как раньше */
+.hud-top, .hud-chips { display: contents; }
+.build__head, .card__status { display: none; }
+
+/* ===== 1. Окна и экраны ===== */
+.overlay {
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+}
+.overlay > .modal, .overlay > .daysum { max-height: 100%; overscroll-behavior: contain; }
+.modal--event > * { flex-shrink: 0; }
+
+/* Итоги дня: заголовок и кнопка закреплены, середина скроллится внутри окна */
+.overlay > .daysum {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.daysum__head { flex: none; padding: clamp(14px, 3vh, 26px) 24px 8px; }
+.daysum__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 24px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  align-content: start;
+  scrollbar-width: none;
+}
+.daysum__body::-webkit-scrollbar { display: none; }
+.daysum__body > section[aria-label], .daysum__body > .daysum__care { grid-column: 1 / -1; }
+.daysum__foot {
+  flex: none;
+  padding: 10px 24px 14px;
+  border-top: 1px solid rgba(190, 205, 255, 0.16);
+  background: rgba(28, 30, 78, 0.96);
+}
+.daysum__foot .daysum__go { margin-top: 0; min-height: 48px; }
+.daysum .daysum__title { font-size: clamp(22px, 5.5vw, 30px); }
+.daysum__verdict { font-size: clamp(18px, 4.6vw, 26px); }
+.daysum__did, .daysum__next { padding: 12px 16px; }
+.daysum__list li { padding: 5px 0; }
+
+@media (max-width: 560px) {
+  .daysum__head { padding: 14px 16px 6px; }
+  .daysum__body { grid-template-columns: 1fr; padding: 6px 16px 10px; gap: 10px; }
+  .daysum__foot { padding: 10px 16px 12px; }
+  /* значения ресурсов: компактная сетка 2×2, иконка слева */
+  .daysum__res { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .daysum__res li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-areas: "i n" "i v" "i s";
+    column-gap: 8px;
+    row-gap: 0;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 16px;
+  }
+  .daysum__res li > svg { grid-area: i; width: 32px; height: 32px; }
+  .daysum__res-name { grid-area: n; font-size: 12px; }
+  .daysum .daysum__res strong { grid-area: v; font-size: 16px; text-align: left; }
+  .daysum__res-state { grid-area: s; text-align: left; font-size: 12px; }
+  .daysum__list li { font-size: 15px; }
+}
+
+/* Правила: заголовок и кнопка закрыть всегда на виду, список скроллится */
+.intro--rules { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.intro__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 8px 24px; }
+.intro__bar h2 { margin: 0; }
+.intro__x {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1.5px solid rgba(190, 205, 255, 0.35); background: rgba(78, 71, 119, 0.62); color: var(--text); cursor: pointer;
+}
+.intro__x:hover { background: rgba(98, 92, 150, 0.85); }
+.intro--rules .rules { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 12px; scrollbar-width: none; }
+.intro--rules .rules::-webkit-scrollbar { display: none; }
+.intro--rules .intro__actions { flex: none; margin: 0; padding: 10px 24px 14px; border-top: 1px solid rgba(190, 205, 255, 0.16); }
+@media (max-width: 560px) {
+  .intro__bar { padding: 14px 12px 6px 16px; }
+  .intro--rules .rules { padding: 4px 16px 10px; }
+  .intro--rules .intro__actions { padding: 10px 16px 12px; }
+  .intro--rules .intro__actions .btn { width: 100%; }
+}
+
+/* Финал: подпись не выше экрана и не под жест-полосой; в низком ландшафте плотнее */
+.prologue__bar.end-bar {
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 28px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+@media (max-height: 500px) {
+  .ending-scene { --bar-h: 190px; }
+  .prologue__bar.end-bar { padding: 10px 16px 12px; gap: 8px; min-height: 0; }
+}
+
+/* Шапка в два ряда: портретный телефон и низкий ландшафт */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 620px) and (orientation: landscape) {
+  /* шапка: логотип, название и статус, звук; во втором ряду время, правила, меню */
+  .game .topbar .base-badge {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 44px;
+    grid-template-areas: "logo text mute" "clock clock clock";
+    align-items: center;
+    gap: 4px 8px;
+    max-width: none;
+    padding: 6px 8px;
+    border-radius: 22px;
+  }
+  .base-badge > svg:first-child { grid-area: logo; width: 34px; height: 34px; }
+  .game .base-badge__text { grid-area: text; min-width: 0; padding: 0; }
+  .game .base-badge__text strong { font-size: 15px; line-height: 1.15; }
+  .game .base-badge__text span { font-size: 12px; line-height: 1.25; }
+  .game .base-badge__mute { grid-area: mute; position: static; width: 44px; height: 44px; padding: 0; }
+  .game .dayclock { grid-area: clock; flex-basis: auto; flex-wrap: nowrap; gap: 6px; }
+  .game .dayclock__time { flex: 1 1 auto; min-width: 0; min-height: 44px; justify-content: center; font-size: 20px; padding: 0 10px; }
+  .game .dayclock__label { display: none; }
+  .game .dayclock .btn { flex: 0 0 auto; min-height: 44px; font-size: 14px; padding: 0 12px; justify-content: center; }
+  .game .dayclock .btn:last-child { flex: 0 0 auto; min-width: 64px; }
+  .game .dayclock .btn--help { position: relative; gap: 6px; }
+}
+
+/* ===== 2. Портретный телефон ===== */
+@media (max-width: 600px) and (orientation: portrait) {
+  /* --- колонка сверху: шапка → ресурсы → кнопки панелей → уведомления --- */
+  .game .hud-top {
+    position: absolute;
+    z-index: var(--z-hud);
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding:
+      calc(8px + env(safe-area-inset-top, 0px))
+      calc(10px + env(safe-area-inset-right, 0px))
+      0
+      calc(10px + env(safe-area-inset-left, 0px));
+    pointer-events: none;
+  }
+  .game .hud-top .topbar {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    z-index: auto;
+  }
+
+  .game .hud-top .topbar .base-badge { flex: none; width: 100%; }
+
+  /* ресурсы: одна строка из шести, «иконка / значение / тренд»; подписи в aria-label и во всплывашке по тапу */
+  .game .hud-top .topbar .resources {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    flex: none;
+    width: 100%;
+    padding: 0;
+    pointer-events: none;
+  }
+  .game .hud-top .resources .resource {
+    position: static;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px 2px 5px;
+    border-radius: 16px;
+    text-align: center;
+    pointer-events: auto;
+  }
+  .game .hud-top .resource > svg { width: 20px; height: 20px; flex: none; }
+  .game .hud-top .resource__body { align-items: center; white-space: nowrap; }
+  .game .hud-top .resource__value { position: relative; font-size: 15px; line-height: 1.1; }
+  .game .hud-top .resource__cap { display: none; }
+  .game .hud-top .resource__warn { position: absolute; top: -9px; right: -11px; margin: 0; font-size: 12px; }
+  .game .hud-top .resource__delta { font-size: 12px; line-height: 1.1; }
+  .game .hud-top .resource__delta-text { display: none; }
+  .game .hud-top .resource__arrow { font-size: 12px; }
+  /* всплывашка по тапу: на всю ширину ряда, а не по центру карточки (иначе уезжает за экран) */
+  .game .hud-top .resources .resource .resource__tip {
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 14px 16px;
+    font-size: 14px;
+    transform: translateY(-4px);
+  }
+  .game .hud-top .resources .resource:hover .resource__tip,
+  .game .hud-top .resources .resource:focus-visible .resource__tip { transform: none; }
+  .game .hud-top .resource__tip::before { display: none; }
+  .game .hud-top .resource:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  /* --- «Экипаж (4)» и «Цель»: два компактных пилюльных заголовка; раскрытая панель ограничена по высоте и скроллится --- */
+  .game .hud-top .hud-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .game .hud-top .hud-chips .hud-panel.crew,
+  .game .hud-top .hud-chips .side {
+    position: static;
+    top: auto; right: auto; bottom: auto; left: auto;
+    width: auto;
+    margin: 0;
+    min-width: 0;
+    max-height: none;
+    pointer-events: auto;
+    z-index: auto;
+    overflow: visible;
+  }
+  .game .hud-top .hud-chips .hud-panel.crew { flex: 1 1 calc(46% - 3px); padding: 2px 4px 2px 10px; background: rgba(52, 58, 116, 0.92); }
+  .game .hud-top .hud-chips .side { flex: 1 1 calc(54% - 3px); display: flex; flex-direction: column; gap: 6px; }
+  .game .hud-top .hud-chips .side .hud-panel { background: rgba(52, 58, 116, 0.92); }
+  .game .hud-top .hud-chips .hud-panel.goal { padding: 2px 4px 2px 12px; }
+  .game .hud-top .hud-chips .hud-title { min-width: 0; font-size: 14px; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .game .hud-top .hud-chips .hud-title svg { display: none; }
+  .game .hud-top .hud-chips .panel-head { min-height: 44px; gap: 6px; }
+  .game .hud-top .hud-chips .collapse-btn { width: 44px; height: 44px; }
+
+  /* раскрытая панель занимает всю ширину и скроллится сама */
+  .game .hud-top .hud-chips .hud-panel.crew:not(.crew--collapsed) {
+    flex-basis: 100%;
+    max-height: 30dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 8px 10px 12px;
+  }
+  .game .hud-top .hud-chips .side:has(.goal__row), .game .hud-top .hud-chips .side:has(.alert) { flex-basis: 100%; }
+  .game .hud-top .hud-chips .side:has(.goal__row) { max-height: 30dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .game .hud-top .hud-chips .hud-panel.goal:has(.goal__row) { padding: 2px 10px 10px 12px; }
+  .game .hud-top .hud-chips .alert { padding: 8px 10px; gap: 8px; }
+  .game .hud-top .hud-chips .alert svg { width: 32px; height: 32px; flex: none; }
+  .game .hud-top .hud-chips .alert p { font-size: 13px; margin-top: 2px; }
+  .game .hud-top .hud-chips .crew__list { margin-top: 4px; gap: 6px; }
+  .game .hud-top .hud-chips .goal p { font-size: 14px; margin: 8px 0; padding: 8px 10px; }
+  .game .hud-top .hud-chips .goal .task { padding: 8px 10px; }
+  .game .hud-top .hud-chips .goal .task strong { font-size: 14px; }
+  .game .hud-top .hud-chips .goal .task__why { font-size: 13px; }
+
+  /* --- уведомления о заданиях: в потоке под панелями, не лезут на таймер и ресурсы --- */
+  .game .hud-top .task-toasts {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    transform: none;
+    overflow: visible;
+    z-index: auto;
+  }
+  .game .hud-top .task-toast { padding: 8px 52px 14px 10px; gap: 10px; background: rgba(14, 18, 36, 0.96); }
+  .game .hud-top .task-toast__close { top: 4px; right: 4px; width: 44px; height: 44px; opacity: 0.85; }
+
+  /* --- зум: вертикальная группа слева внизу, под большим пальцем; строительство справа внизу --- */
+  .game .zoom {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    gap: 6px;
+    z-index: var(--z-hud);
+  }
+  /* пока открыта шторка, зум скрыт: она занимает низ экрана, а выбор клетки начинается после закрытия */
+  .game:has(.build .build__list) .zoom { display: none; }
+  .game .zoom .zoom__btn { width: 44px; height: 44px; font-size: 24px; border-radius: 14px; }
+
+  .game .build-dock {
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    z-index: var(--z-hud);
+  }
+  .game .build-toggle { width: auto; min-width: 0; height: 52px; padding: 0 16px 6px; gap: 8px; font-size: 16px; border-radius: 18px; }
+  /* счётчик внутри кнопки, а не отдельным значком поверх неё */
+  .game .build-toggle__badge {
+    position: static;
+    min-width: 26px;
+    height: 26px;
+    margin-left: 2px;
+    padding: 0 6px;
+    font-size: 14px;
+    border: 0;
+    box-shadow: none;
+    flex: none;
+  }
+  /* пока список открыт, его собственная кнопка «закрыть» в шапке шторки: дублирующая внизу не нужна */
+  .game .build-dock:has(.build-toggle--open) { display: none; }
+
+  /* --- шторка строительства: нижний док на всю ширину, карточки стабильной ширины, свайп по горизонтали --- */
+  .game .build {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 2px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    z-index: var(--z-sheet);
+    overflow: hidden;
+  }
+  .game .build::after {
+    content: "";
+    position: absolute;
+    top: 48px;
+    right: 0;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, rgba(52, 58, 116, 0.95));
+  }
+  .game .build .build__head { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; min-height: 44px; }
+  .build__head .hud-title { font-size: 16px; }
+  .build__close {
+    flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    border: 1.5px solid rgba(190, 205, 255, 0.35); background: rgba(78, 71, 119, 0.62); color: var(--text); cursor: pointer;
+  }
+  .game .build .build__list {
+    display: flex;
+    gap: 8px;
+    padding: 4px 36px 6px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 12px;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .game .build .build__list::-webkit-scrollbar { display: none; }
+  .game .build .build__list > li { flex: 0 0 116px; width: 116px; scroll-snap-align: start; }
+  .game .build .card { min-height: 128px; padding: 8px 6px; gap: 4px; justify-content: flex-start; }
+  .game .build .card__name { font-size: 13px; min-height: 30px; }
+  .game .build .card svg { max-width: 56px; max-height: 56px; }
+  .game .build .cost { font-size: 13px; }
+  .game .build .card__status { display: block; font-size: 12px; font-weight: 700; line-height: 1.15; color: #ffb3b3; text-align: center; }
+  .game .build .card--poor { opacity: 0.75; }
+  .game .build .card:focus-visible, .game .build__close:focus-visible, .game .build-toggle:focus-visible,
+  .game .zoom__btn:focus-visible, .game .collapse-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+}
+
+/* Совсем узкие экраны: правила только иконкой (название остаётся доступным для скринридера) */
+@media (max-width: 389px) and (orientation: portrait), (max-width: 700px) and (max-height: 620px) and (orientation: landscape) {
+  .game .dayclock .btn--help { width: 44px; padding: 0; }
+  .game .dayclock .btn--help span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .game .dayclock__time { font-size: 18px; }
+}
+
+/* Низкий ландшафт: раскрытая панель экипажа шире и до низа экрана, зум на это время прячется (иначе 160×110 и наезд на кнопки) */
+@media (max-height: 620px) and (orientation: landscape) {
+  .game .hud-panel.crew:not(.crew--collapsed) {
+    width: min(320px, 42vw);
+    bottom: auto;
+    max-height: calc(100dvh - 164px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: calc(var(--z-hud) + 1);
+  }
+  .game:has(.hud-panel.crew:not(.crew--collapsed)) .zoom { display: none; }
+  /* раскрытая цель: шире и до кнопки «Будівництво» (она остаётся видна) */
+  .game .side:has(.goal__row) {
+    width: min(340px, 44vw);
+    bottom: auto;
+    max-height: calc(100dvh - 154px - 88px - env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+  }
+  /* меню строительства: до низа экрана, чтобы карточки с ценой влезали целиком */
+  .game .build {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: auto;
+    max-height: calc(100dvh - 220px);
+  }
+  /* пока открыто строительство, зум скрыт: шторка занимает его место слева внизу */
+  .game:has(.build .build__list) .zoom { display: none; }
+  .game .build__list > li { flex: 0 0 100px; min-width: 0; }
+  .game .build .card { min-width: 0; }
+  .game .build .card__name { overflow-wrap: anywhere; hyphens: auto; }
+}
+
+/* ===== 3. Телефон горизонтально (низкий экран) =====
+   Сверху слева шапка, справа от неё ресурсы одной строкой компактных плашек (как в портрете);
+   под шапкой слева пилюля «Экипаж», под ресурсами справа пилюля «Цель»; зум лежит в ряд слева внизу.
+   Раньше у панелей оставались top и bottom от десктопа, на высоте 300 px они схлопывались в тёмную полоску. */
+@media (max-height: 620px) and (orientation: landscape) {
+  .game .topbar { top: calc(8px + env(safe-area-inset-top, 0px)); left: 10px; right: 10px; gap: 8px; flex-wrap: nowrap; align-items: flex-start; }
+  .game .topbar .base-badge { flex: 0 0 auto; width: min(350px, 46vw); }
+
+  /* ресурсы: шесть равных плашек «иконка / значение / стрелка» */
+  .game .topbar .resources {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+  }
+  .game .topbar .resources .resource {
+    position: static;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px 2px 5px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .game .topbar .resource > svg { width: 20px; height: 20px; flex: none; }
+  .game .topbar .resource__body { align-items: center; white-space: nowrap; }
+  .game .topbar .resource__value { position: relative; font-size: 15px; line-height: 1.1; }
+  .game .topbar .resource__cap { display: none; }
+  .game .topbar .resource__warn { position: absolute; top: -9px; right: -11px; margin: 0; font-size: 12px; }
+  .game .topbar .resource__delta { font-size: 12px; line-height: 1.1; }
+  .game .topbar .resource__delta-text { display: none; }
+  .game .topbar .resources .resource .resource__tip {
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    width: min(340px, 100%);
+    padding: 12px 14px;
+    font-size: 14px;
+    transform: translateY(-4px);
+  }
+  .game .topbar .resources .resource:hover .resource__tip,
+  .game .topbar .resources .resource:focus-visible .resource__tip { transform: none; }
+  .game .topbar .resource__tip::before { display: none; }
+
+  /* «Экипаж»: пилюля под шапкой; раскрытая панель тянется до низа и скроллится */
+  .game .hud-panel.crew {
+    top: calc(126px + env(safe-area-inset-top, 0px));
+    left: 10px;
+    bottom: auto;
+    width: max-content;
+    min-width: 172px;
+    max-width: 46vw;
+    max-height: none;
+    padding: 2px 4px 2px 12px;
+    overflow: visible;
+  }
+  .game .hud-panel.crew:not(.crew--collapsed) {
+    width: min(320px, 42vw);
+    max-height: calc(100dvh - 136px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding: 2px 8px 10px 12px;
+    overflow-y: auto;
+  }
+  .game .crew .panel-head, .game .side .goal .panel-head { min-height: 44px; gap: 8px; }
+  .game .crew .hud-title, .game .side .goal .panel-head .hud-title { font-size: 15px; white-space: nowrap; }
+  .game .crew .collapse-btn, .game .side .collapse-btn { width: 44px; height: 44px; }
+  .game .crew .crew__list { margin-top: 4px; gap: 6px; }
+
+  /* «Цель»: пилюля справа под ресурсами; раскрытая заканчивается над кнопкой «Будівництво» */
+  .game .side {
+    top: calc(76px + env(safe-area-inset-top, 0px));
+    right: 10px;
+    bottom: auto;
+    width: min(250px, 34vw);
+    gap: 6px;
+    max-height: calc(100dvh - 76px - 84px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+  .game .side:has(.goal__row) { width: min(340px, 44vw); max-height: calc(100dvh - 76px - 84px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  .game .side .hud-panel.goal { padding: 2px 4px 2px 12px; }
+  .game .side .hud-panel.goal:has(.goal__row) { padding: 2px 10px 10px 12px; }
+  .game .side .alert { padding: 6px 10px; gap: 8px; }
+  .game .side .alert p { font-size: 12px; margin-top: 2px; }
+  .game .side .alert svg { width: 28px; height: 28px; flex: none; }
+
+  /* карточка задания: между пилюлей экипажа и целью, одна за раз */
+  .game .task-toasts { top: calc(126px + env(safe-area-inset-top, 0px)); left: 200px; width: clamp(200px, calc(100vw - 200px - 36vw), 360px); }
+  .game .task-toast { padding: 8px 44px 10px 10px; }
+
+  /* зум: в ряд слева внизу, не лезет на пилюлю экипажа */
+  .game .zoom { flex-direction: row; left: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  .game .zoom .zoom__btn { width: 44px; height: 44px; }
+
+  /* строительство: кнопка компактнее, шторка в один ряд слева от неё */
+  .game .build-dock { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .game .build-toggle { width: auto; min-width: 0; height: 56px; padding: 0 18px 6px; font-size: 17px; }
+  .game .build { right: 190px; max-height: calc(100dvh - 76px); padding: 6px 8px 8px; }
+  .game .build .card { min-height: 104px; padding: 6px 4px; gap: 2px; }
+  .game .build .card svg { max-width: 52px; max-height: 44px; }
+  .game .build .card__name { font-size: 12px; min-height: 28px; }
+}
+
+/* Пока открыта шторка строительства в ландшафте, пилюля экипажа под ней не нужна */
+@media (max-height: 620px) and (orientation: landscape) {
+  .game:has(.build .build__list) .hud-panel.crew.crew--collapsed { display: none; }
+}
+/* Портрет: раскрытая панель экипажа или цели занимает место карточки задания, карточка ждёт */
+@media (max-width: 600px) and (orientation: portrait) {
+  .game .hud-top:has(.goal__row) .task-toasts,
+  .game .hud-top:has(.hud-panel.crew:not(.crew--collapsed)) .task-toasts { display: none; }
+}
+
+/* ===== 4. Телефон в любой ориентации: подсказка ресурса и компактные панели =====
+   Плашка ресурса сама служит опорой для подсказки (у неё backdrop-filter), поэтому ширину задаём явно,
+   а не «на всю строку»: иначе подсказка сжимается до ширины плашки и текст идёт по слову в строке. */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 620px) and (orientation: landscape) {
+  .game .hud-top .topbar .resources .resource .resource__tip {
+    top: calc(100% + 8px);
+    left: 50%;
+    right: auto;
+    width: min(280px, 72vw);
+    padding: 12px 14px;
+    gap: 8px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    transform: translate(-50%, -4px);
+  }
+  .game .hud-top .topbar .resources .resource:hover .resource__tip,
+  .game .hud-top .topbar .resources .resource:focus-visible .resource__tip { transform: translate(-50%, 0); }
+  /* крайние плашки: подсказка прижата к своему краю, чтобы не уйти за экран */
+  .game .hud-top .topbar .resources .resource:nth-child(-n + 2) .resource__tip { left: 0; transform: translate(0, -4px); }
+  .game .hud-top .topbar .resources .resource:nth-child(n + 5) .resource__tip { left: auto; right: 0; transform: translate(0, -4px); }
+  .game .hud-top .topbar .resources .resource:nth-child(-n + 2):hover .resource__tip,
+  .game .hud-top .topbar .resources .resource:nth-child(-n + 2):focus-visible .resource__tip,
+  .game .hud-top .topbar .resources .resource:nth-child(n + 5):hover .resource__tip,
+  .game .hud-top .topbar .resources .resource:nth-child(n + 5):focus-visible .resource__tip { transform: none; }
+  .game .hud-top .topbar .resources .resource .resource__tip { background: rgb(40, 44, 100); }
+  .game .hud-top .resource__tip strong { font-size: 14px; padding: 3px 12px; }
+  .game .hud-top .resource__tip p:nth-of-type(2) { padding: 8px 10px; }
+  .game .hud-top .resource__tipnote { font-size: 13px; }
+
+  /* экипаж: карточки плотнее, чтобы в панель помещалось больше людей */
+  .game .crew .crew__item { padding: 6px 10px; gap: 10px; border-radius: 14px; }
+  .game .crew .crew__item > img:first-child, .game .crew .crew__item > svg:first-child { width: 40px; height: 40px; }
+  .game .crew .crew__item > svg:last-child { width: 24px; height: 24px; }
+  .game .crew .crew__info strong { font-size: 15px; }
+  .game .crew .crew__role { font-size: 12px; }
+  .game .crew .crew__badge { font-size: 12px; padding: 0 8px; }
+  .game .crew .crew__barrow { margin-top: 3px; }
+  .game .crew .crew__bar { height: 6px; margin-top: 0; }
+
+  /* цель: текст мельче, шаги компактнее */
+  .game .side .goal p { font-size: 13px; margin: 6px 0 8px; padding: 8px 10px; line-height: 1.35; }
+  .game .side .goal .goal__row { font-size: 14px; }
+  .game .side .goal .hud-title:not(:first-child) { font-size: 14px; margin: 10px 0 8px; }
+  .game .side .goal .tasks__list { gap: 8px; }
+  .game .side .goal .task { padding: 6px 8px; }
+  .game .side .goal .task strong { font-size: 13px; }
+  .game .side .goal .task__why { font-size: 12px; }
+}
+
+/* ===== 5. Слои на телефоне: подсказка ресурса поверх пилюль и карточек; облачко модуля не прячется под панелями ===== */
+@media (max-width: 600px) and (orientation: portrait) {
+  .game .hud-top .topbar { position: relative; top: auto; left: auto; right: auto; z-index: 2; }
+  /* пока над модулем открыто облачко, карточка задания не закрывает его */
+  .game:has(.bubble) .hud-top .task-toasts { display: none; }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  /* низкий экран: облачку нужна вся высота под ресурсами, свёрнутые пилюли и карточка задания уступают место */
+  .game:has(.bubble) .hud-panel.crew.crew--collapsed,
+  .game:has(.bubble) .side:not(:has(.goal__row)),
+  .game:has(.bubble) .task-toasts,
+  .game:has(.bubble__actions) .zoom { display: none; }
+}
+
+/* ===== 6. Итоги дня на низком экране: всё плотнее, список дел виден над кнопкой ===== */
+@media (max-height: 620px) {
+  .overlay > .daysum { width: min(720px, 96vw); }
+  .daysum__head { padding: 10px 16px 4px; gap: 2px; }
+  .daysum .daysum__title { font-size: 20px; }
+  .daysum__verdict { font-size: 15px; }
+  .daysum__body { padding: 6px 16px 8px; gap: 8px 12px; }
+  .daysum__res { gap: 6px; }
+  .daysum__res li { flex-direction: row; justify-content: center; gap: 6px; padding: 6px 8px; border-radius: 12px; }
+  .daysum__res li > svg { width: 22px; height: 22px; flex: none; }
+  .daysum__res-name { display: none; }
+  .daysum .daysum__res strong { font-size: 14px; }
+  .daysum__res-state { font-size: 12px; }
+  .daysum__did, .daysum__next { padding: 8px 12px; }
+  .daysum h3 { font-size: 12px; margin-bottom: 4px; }
+  .daysum__list li { font-size: 14px; padding: 2px 0; }
+  .daysum__foot { padding: 6px 16px 8px; }
+  .daysum__foot .daysum__go { min-height: 44px; font-size: 16px; }
+}
+
+/* ===== 7. Отклик на нажатия и появление окон (любой экран) ===== */
+.btn:active:not(:disabled), .build-toggle:active, .collapse-btn:active, .zoom__btn:active, .intro__x:active, .build__close:active {
+  transform: scale(0.93);
+  transition-duration: 0.06s;
+}
+.overlay { animation: overlay-in 0.22s ease-out both; }
+.overlay > .modal, .overlay > .daysum { animation: window-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes window-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+/* раскрытие «Экипажа» и «Цели»: содержимое выезжает сверху */
+.crew .crew__list, .goal .panel-head ~ * { animation: reveal-in 0.24s ease-out both; }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+/* главное меню появляется плавно (в том числе после кнопки «Меню» в игре) */
+.mm:not(.mm--leaving) { animation: overlay-in 0.4s ease-out both; }
+.mm:not(.mm--leaving) .btn, .mm:not(.mm--leaving) h1 { animation: reveal-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .overlay > .modal, .overlay > .daysum, .crew .crew__list, .goal .panel-head ~ *, .mm, .mm .btn, .mm h1 { animation: none !important; }
+}
+
+/* ===== 8. Главное меню на телефоне ===== */
+/* портрет: «Язык» и «Звук» делят строку поровну и не вылезают за экран */
+@media (max-width: 600px) {
+  .mm .mm__row { width: 100%; display: flex; gap: 8px; }
+  .mm .mm__row .mm__pill { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; gap: 6px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mm .mm__row .mm__pill svg { flex: none; }
+}
+/* низкий ландшафт: без логотипа и подзаголовка, кнопки в две колонки, всё помещается без прокрутки */
+@media (max-height: 420px) and (orientation: landscape) {
+  .mm { padding: calc(6px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px)); }
+  .mm .mm__box:not(.mm__box--sources):not(.mm__box--panel) {
+    width: min(640px, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    align-items: center;
+  }
+  .mm .mm__box > svg, .mm .mm__box > .mm__tagline { display: none; }
+  .mm .mm__box > .mm__title, .mm .mm__box > .mm__row, .mm .mm__box > form, .mm .mm__box > p { grid-column: 1 / -1; }
+  .mm .mm__box > .mm__title { font-size: 24px; margin: 0; }
+  .mm .mm__box--modes .mm__title { margin-bottom: 0; }
+  .mm .mm__btn { min-height: 46px; font-size: 16px; }
+}

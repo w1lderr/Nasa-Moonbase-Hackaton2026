@@ -1,0 +1,490 @@
+{
+ "seeds": 20,
+ "strategies": [
+  "idle",
+  "careless",
+  "prepared"
+ ],
+ "runs": [
+  {
+   "strategy": "idle",
+   "seed": 1,
+   "hash": "a98b2080b8dbbd7c",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 2,
+   "hash": "fc0f0312283e1134",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 3,
+   "hash": "e10edf7afd4b43d5",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 4,
+   "hash": "a06e97887a6eae71",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 5,
+   "hash": "6decd8cc0465a2bc",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 6,
+   "hash": "586ce9704a9c5245",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 7,
+   "hash": "b0a8232fdbb4fb59",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 8,
+   "hash": "49f3e5da4b61af39",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 9,
+   "hash": "8bec5f115481b203",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 10,
+   "hash": "dcec5efd59f87104",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 11,
+   "hash": "8c7d9440ce3784ab",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 12,
+   "hash": "9b4ae800d0042636",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 13,
+   "hash": "82a644634603eaef",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 14,
+   "hash": "a4039af4f81b2f5b",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 15,
+   "hash": "4a9235104f9ca124",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 16,
+   "hash": "d7003e0d00ecd3c8",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 17,
+   "hash": "4c5675b4c077695b",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 18,
+   "hash": "2c9fb5241e6383cd",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 19,
+   "hash": "0b64a428678d5f18",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "idle",
+   "seed": 20,
+   "hash": "60f36f9baeef8d51",
+   "status": "lost",
+   "day": 19,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 1,
+   "hash": "22444be3ddd5206a",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 2,
+   "hash": "164ff8645889ebc5",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 3,
+   "hash": "f7e1c176d92b49dd",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 4,
+   "hash": "1a0eee0f2970dce4",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 5,
+   "hash": "bad7437837c5d997",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 6,
+   "hash": "6db04bfe2f35e93f",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 7,
+   "hash": "bcf9112320a2cff0",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 8,
+   "hash": "94dfb9193fedb07c",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 9,
+   "hash": "296beb2c47706ab4",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 10,
+   "hash": "d4b2d9dfc2ea44ad",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 11,
+   "hash": "72769df36a151e7a",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 12,
+   "hash": "f89a1da76fcfa8c4",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 13,
+   "hash": "454738191e939a5b",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 14,
+   "hash": "3e0cd050a95ae15b",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 15,
+   "hash": "2f201a6bf8fc9100",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 16,
+   "hash": "ae2bd8f3e9512cd7",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 17,
+   "hash": "93b7efcaa45aef9c",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 18,
+   "hash": "bd5d0297cd2c3760",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 19,
+   "hash": "cf37fa42c7c48223",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "careless",
+   "seed": 20,
+   "hash": "80c5847591f021f1",
+   "status": "lost",
+   "day": 17,
+   "health": 0
+  },
+  {
+   "strategy": "prepared",
+   "seed": 1,
+   "hash": "df8170fd72a76813",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 2,
+   "hash": "365d78d468f40197",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 3,
+   "hash": "a54da3d873718033",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 4,
+   "hash": "3f0785a4fcb0ab23",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 5,
+   "hash": "3ef104cd2ae65a64",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 6,
+   "hash": "e4dced743f22cc6c",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 7,
+   "hash": "d37cd3053dbe5589",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 8,
+   "hash": "58557966c697bf3a",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 9,
+   "hash": "21af7497cb0830fa",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 10,
+   "hash": "dfd8d3ad465112d7",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 11,
+   "hash": "18f254651e89a596",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 12,
+   "hash": "3a51131bac9c9c7a",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 13,
+   "hash": "293bada01736d685",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 14,
+   "hash": "2d845445ff5e79f3",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 15,
+   "hash": "0d93bd09b385ae53",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 16,
+   "hash": "26c58d0b589b9612",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 17,
+   "hash": "c4ac44f9fcade5bf",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 18,
+   "hash": "1a636eef4a774721",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 19,
+   "hash": "a62a81f4d1c51e8d",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  },
+  {
+   "strategy": "prepared",
+   "seed": 20,
+   "hash": "a96cd1099ed187b7",
+   "status": "won",
+   "day": 20,
+   "health": 100
+  }
+ ]
+}
