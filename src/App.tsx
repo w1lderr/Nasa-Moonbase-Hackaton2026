@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { sound } from "@/audio/audio";
 import { clearSave, loadGame, loadLang, saveLang } from "@/session/storage";
 import { createOnlineSession } from "@/session/online";
@@ -96,6 +97,7 @@ export default function App() {
     <>
       {screen}
       {loader && <Loader progress={loader.progress} leaving={loader.out} />}
+      <SpeedInsights />
     </>
   );
 
