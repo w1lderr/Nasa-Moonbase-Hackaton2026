@@ -19,6 +19,7 @@
     "perf": "playwright test e2e/perf.spec.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
